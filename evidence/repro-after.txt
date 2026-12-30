@@ -1,0 +1,7 @@
+POST /api/bookings {"date":"2030-12-28","roomId":3,"owner":"Nam","title":"Review","startTime":"14:00","endTime":"15:00"} {"status":201,"body":{"ok":true}}
+GET /api/rooms?date=2030-12-28 {"id":3,"name":"Phòng Mai","capacity":20,"bookedSlots":[{"startTime":"14:00","endTime":"15:00"}]}
+PATCH /api/bookings/4/cancel {"status":200,"body":{"ok":true,"id":4,"status":"cancelled","cancelledIds":[4]}}
+GET /api/rooms?date=2030-12-28 {"id":3,"name":"Phòng Mai","capacity":20,"bookedSlots":[]}
+POST again {"status":201,"body":{"ok":true}}
+GET /api/rooms?date=2030-12-28 {"id":3,"name":"Phòng Mai","capacity":20,"bookedSlots":[{"startTime":"14:00","endTime":"15:00"}]}
+GET /api/rooms?date= {"status":200,"body":[{"id":1,"name":"Phòng Sen","capacity":6},{"id":2,"name":"Phòng Trúc","capacity":10},{"id":3,"name":"Phòng Mai","capacity":20}]}
